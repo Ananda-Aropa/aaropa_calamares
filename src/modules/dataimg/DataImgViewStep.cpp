@@ -120,7 +120,11 @@ DataImgViewStep::onActivate()
             if ( partitionData.value( "mountPoint" ).toString().compare( "/data", Qt::CaseInsensitive ) == 0 )
             {
                 cDebug() << "Skipping DataImgViewStep because /data mountpoint is already set in partition step.";
+                QVariantMap m = gs->value( "dataimg" ).toMap();
+                m.insert( "disabled", true );
+                gs->insert( "dataimg", m );
                 navigate( *gs );
+                return;
             }
         }
     }

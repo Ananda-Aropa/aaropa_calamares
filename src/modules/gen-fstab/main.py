@@ -79,8 +79,8 @@ def run():
     ).stdout.decode()
 
 
-    data_img = libcalamares.globalstorage.value("dataimg")
-    data_img_enabled = not bool(data_img["disabled"])
+    data_img = libcalamares.globalstorage.value("dataimg") or {}
+    data_img_enabled = not bool(data_img.get("disabled", True))
 
     with open(os.path.join(root_mount_point, "fstab.android"), "w") as fstab_file:
         print(FSTAB_HEADER, file=fstab_file)
